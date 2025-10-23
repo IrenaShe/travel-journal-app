@@ -1,0 +1,7 @@
+<h2>Редактировать {{ trip.title }}</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить изменения</button>
+</form>
+<p><a href="{% url 'trips:trip_detail' pk=trip.pk %}">Отмена</a></p>

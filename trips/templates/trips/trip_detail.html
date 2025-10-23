@@ -1,0 +1,27 @@
+<h2>{{ trip.title }}</h2>
+
+<p>
+    **Местоположение:** {{ trip.location_name }} | 
+    **Автор:** {{ trip.user.username }}
+</p>
+<p>
+    **Оценка безопасности:** {{ trip.safety_rating }}/5 | 
+    **Общая стоимость:** {{ trip.cost_total }} руб.
+</p>
+
+{% if trip.image %}
+    <img src="{{ trip.image.url }}" style="max-width: 400px;" alt="{{ trip.title }}">
+{% endif %}
+
+<p>**Впечатления:**</p>
+<p>{{ trip.description|linebreaksbr }}</p>
+
+{% if user == trip.user %}
+    <hr>
+    <p>
+        <a href="{% url 'trips:trip_update' pk=trip.pk %}">Редактировать запись</a> | 
+        <a href="{% url 'trips:trip_delete' pk=trip.pk %}">Удалить запись</a>
+    </p>
+{% endif %}
+
+<p><a href="{% url 'trips:home' %}">← Вернуться к ленте</a></p>

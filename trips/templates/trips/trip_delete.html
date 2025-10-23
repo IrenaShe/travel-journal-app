@@ -1,0 +1,7 @@
+<h2>Удаление записи</h2>
+<p>Вы уверены, что хотите удалить путешествие "{{ trip.title }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Подтвердить удаление</button>
+</form>
+<p><a href="{% url 'trips:trip_detail' pk=trip.pk %}">Отмена</a></p>

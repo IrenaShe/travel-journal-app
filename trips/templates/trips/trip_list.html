@@ -1,0 +1,29 @@
+<h1>Дневник путешествий</h1>
+
+{% if user.is_authenticated %}
+    <p>Привет, {{ user.username }}! <a href="{% url 'trips:trip_create' %}">Записать новое путешествие</a> | <a href="{% url 'logout' %}">Выйти</a></p>
+{% else %}
+    <p><a href="{% url 'login' %}">Войти</a> | <a href="{% url 'signup' %}">Зарегистрироваться</a></p>
+{% endif %}
+
+<hr>
+
+<h2>Все публичные путешествия:</h2>
+
+{% for trip in trips %}
+    <div style="border: 1px solid #ccc; margin: 15px; padding: 10px;">
+        <h3><a href="{% url 'trips:trip_detail' pk=trip.pk %}">{{ trip.title }}</a></h3>
+        <p>Автор: {{ trip.user.username }} | Место: {{ trip.location_name }}</p>
+        <p>Стоимость: {{ trip.cost_total }} | Оценка безопасности: {{ trip.safety_rating }}/5</p>
+
+        {% if trip.image %}
+            <img src="{{ trip.image.url }}" style="max-width: 200px;" alt="{{ trip.title }}">
+        {% endif %}
+
+        {% if user == trip.user %}
+            <p><a href="{% url 'trips:trip_update' pk=trip.pk %}">Редактировать</a> | <a href="{% url 'trips:trip_delete' pk=trip.pk %}">Удалить</a></p>
+        {% endif %}
+    </div>
+{% empty %}
+    <p>Путешествий пока нет.</p>
+{% endfor %}
